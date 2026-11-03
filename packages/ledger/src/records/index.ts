@@ -95,6 +95,7 @@ export {
   type PeriodBucket,
   type StatsPeriods,
 } from './album-stats.ts';
+export { type AuditStats, getAuditStats } from './audit.ts';
 export {
   type Content,
   findContentByHash,
@@ -232,6 +233,15 @@ export {
   toSourceFileKind,
 } from './source-files.ts';
 export { formatTimestamp } from './time.ts';
+export {
+  findTraceCandidates,
+  getTrace,
+  type Trace,
+  type TraceCandidate,
+  type TraceError,
+  type TraceLibraryFile,
+  type TraceSource,
+} from './trace.ts';
 export {
   getVolumeHistory,
   listSourceHistory,

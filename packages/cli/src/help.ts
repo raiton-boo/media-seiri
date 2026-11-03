@@ -350,6 +350,53 @@ export const COMMAND_HELPS: readonly CommandHelp[] = [
     ],
   },
   {
+    name: 'audit',
+    summary: 'ライブラリ全体を、まとめて健康診断する',
+    usage: 'seiri audit [--library <パス>] [--deep [--sample <割合>]]',
+    about: [
+      '台帳の中身・台帳と実際のファイルの突き合わせ・ドライブの台帳の控え・日付や位置情報の質・最後の検査を、1 つのレポートにまとめます。何も書き換えません。',
+      '既定は、ファイルの存在とサイズの確認です(速い)。--deep で、全ファイルを読み直して、ハッシュまで照合します(時間がかかります)。',
+    ],
+    options: [
+      { flag: '--deep', text: '全ファイルを読み直して、ハッシュまで照合する' },
+      {
+        flag: '--sample <割合>',
+        text: '--deep のとき、一部だけ照合する(例: 10%)',
+      },
+      LIBRARY,
+      DATA_DIR,
+    ],
+    examples: [
+      { command: 'seiri audit', text: 'すばやく健康診断' },
+      {
+        command: 'seiri audit --deep --sample 10%',
+        text: '10% だけ、中身まで確かめる',
+      },
+    ],
+  },
+  {
+    name: 'trace',
+    summary: '1 枚の写真の来歴(どこから来て、どうなったか)をたどる',
+    usage: 'seiri trace <ファイル> [--deep] [--library <パス>]',
+    about: [
+      '撮影 → 取り込み元で発見 → 重複の判定 → 修復 → ライブラリへ保存 → できごと、までを、台帳の記録から時系列に並べます。ライブラリの実体も、確かめます。何も書き換えません。',
+      '<ファイル> には、ライブラリのパス・ファイル名の一部・取り込み元のパスの一部・ハッシュの先頭(6 文字以上)を指定できます。合うものが複数あるときは、端末では選べます。',
+    ],
+    options: [
+      { flag: '--deep', text: '実体を読み直して、ハッシュまで照合する' },
+      LIBRARY,
+      DATA_DIR,
+    ],
+    examples: [
+      { command: 'seiri trace IMG_0001.jpg', text: 'ファイル名で探す' },
+      {
+        command: 'seiri trace 2024/03/IMG_0001.jpg --deep',
+        text: '実体のハッシュまで確かめる',
+      },
+      { command: 'seiri trace 3fa9c1', text: 'ハッシュの先頭で探す' },
+    ],
+  },
+  {
     name: 'thumbs',
     summary: 'サムネイルのない写真に、サムネイルを作る',
     usage: 'seiri thumbs [--library <パス>]',

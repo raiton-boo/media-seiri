@@ -5,6 +5,7 @@ import { DEFAULT_WEB_DIR } from '@file-seiri/viewer';
 import cliPackage from '../package.json' with { type: 'json' };
 import { type Asker, createAsker, PromptCancelled } from './ask.ts';
 import { CliError } from './cli-error.ts';
+import { auditCommand } from './commands/audit.ts';
 import { backupCommand } from './commands/backup.ts';
 import { doctorCommand } from './commands/doctor.ts';
 import { drivesCommand } from './commands/drives.ts';
@@ -19,6 +20,7 @@ import { sourcesCommand } from './commands/sources.ts';
 import { statusCommand } from './commands/status.ts';
 import { statusWatch } from './commands/status-watch.ts';
 import { thumbsCommand } from './commands/thumbs.ts';
+import { traceCommand } from './commands/trace.ts';
 import { verifyCommand } from './commands/verify.ts';
 import { viewerCommand } from './commands/viewer.ts';
 import { viewerInstallCommand } from './commands/viewer-install.ts';
@@ -323,6 +325,20 @@ export const run = async (
         library: values.library,
         sample: values.sample,
         restoreSnapshot: values['restore-snapshot'] ?? false,
+      });
+    }
+    if (command === 'audit' && positionals.length === 1) {
+      return await auditCommand(context, {
+        library: values.library,
+        deep: values.deep ?? false,
+        sample: values.sample,
+      });
+    }
+    if (command === 'trace' && positionals.length <= 2) {
+      return await traceCommand(context, {
+        target: subcommand,
+        library: values.library,
+        deep: values.deep ?? false,
       });
     }
     if (command === 'events' && positionals.length === 1) {
